@@ -12,69 +12,12 @@
 <body class="body">
 
   
-<script>
-setTimeout(enterIdle, 2000);
 
-function avatarReturns(){
-  const avatar3 = document.getElementById("avatar-3");
-  const avatar1 = document.getElementById("avatar-1");
-  avatar3.style.display="none";
-  avatar1.style.display="block";
-  reloadSrc(avatar3);
-  setTimeout(enterIdle, 2000);
-}
-
-function enterIdle(){
-  const avatar1 = document.getElementById("avatar-1");
-  const avatar2 = document.getElementById("avatar-2");
-
-  avatar1.style.display="none";
-  avatar2.style.display="block";
-}
-
-function onAvatarClicked(){
-  playHitAnimation(); 
-  const avatar1 = document.getElementById("avatar-1");
-  const avatar2 = document.getElementById("avatar-2");
-  const avatar3 = document.getElementById("avatar-3");
-  
-
-  avatar1.style.display="none";
-  avatar2.style.display="none";
-
-  avatar3.style.display="block";
-
-  reloadSrc(avatar1);
-  setTimeout(avatarReturns, 2000);
-}
-
-function playHitAnimation(){
-  var hit = document.getElementById("hit");
-  var x = event.clientX - (hit.width/2.3);
-  var y = event.clientY - (hit.height/2.3);
-  hit.style.position = 'absolute';
-  hit.style.left = x + 'px';
-  hit.style.top = y + 'px';
-  reloadSrc(hit);
-  hit.style.display = 'block';
-  setTimeout(hideHit, 500);
-}
-
-function hideHit() {
-  var hit = document.getElementById("hit");
-  hit.style.display = "none"
-}
-function reloadSrc(element){
-  var src = element.src;
-  element.src = "";
-  element.src = src;
-}
-</script>
-<img id="hit" class="hit" src="assets/hit.png" alt="hitAnimation">
+<img id="hit" class="hit" src="assets/hit.png?random=1" alt="hitAnimation">
   <div class="avatar">
-    <img id="avatar-1" class="avatar avatar-1 image" src="assets/mainavatar.png" alt="avatar">
-    <img id="avatar-2" class="avatar avatar-2 image" src="assets/mainavatar_2.png" alt="avatar" onclick="onAvatarClicked()">
-    <img id="avatar-3" class="avatar avatar-3 image" src="assets/mainavatar_3.png" alt="avatar">
+    <img id="avatar-1" class="avatar avatar-1 image" src="assets/mainavatar.png?random=1" alt="avatar">
+    <img id="avatar-2" class="avatar avatar-2 image" src="assets/mainavatar_2.png?random=1" alt="avatar" onclick="onAvatarClicked()">
+    <img id="avatar-3" class="avatar avatar-3 image" src="assets/mainavatar_3.png?random=1" alt="avatar">
   </div>
 
 <div class="buttons">
@@ -98,6 +41,83 @@ function reloadSrc(element){
   </div>
 </div>
 
+
+<script>
+setTimeout(enterIdle, 2000);
+const avatar1 = document.getElementById("avatar-1");
+const avatar3 = document.getElementById("avatar-3");
+reloadSrc(avatar1);
+reloadSrc(avatar3);
+function avatarReturns(){
+  const avatar3 = document.getElementById("avatar-3");
+  const avatar1 = document.getElementById("avatar-1");
+  avatar3.style.display="none";
+  avatar1.style.display="block";
+  reloadSrc(avatar3);
+  setTimeout(enterIdle, 2000);
+}
+
+function enterIdle(){
+  const avatar1 = document.getElementById("avatar-1");
+  const avatar2 = document.getElementById("avatar-2");
+
+  avatar1.style.display="none";
+  avatar2.style.display="block";
+}
+
+function onAvatarClicked(){
+  playHitAnimation(); 
+  const avatar1 = document.getElementById("avatar-1");
+  const avatar2 = document.getElementById("avatar-2");
+  const avatar3 = document.getElementById("avatar-3");
+  
+  avatar1.style.display="none";
+  avatar2.style.display="none";
+  avatar3.style.display="block";
+
+  reloadSrcAndCallback(avatar1, avatarReturns, 2000)
+}
+
+function reloadSrcAndCallback(element, callback, msCallback){
+  var src = element.src;
+  var image = new Image();
+  image.onload = function () {
+    element.src = image.src;
+    setTimeout(avatarReturns, 2000);
+  }
+  image.src = src + new Date().getTime();
+
+}
+function playHitAnimation(){
+  var hit = document.getElementById("hit");
+  var x = event.clientX - (hit.width/2.3);
+  var y = event.clientY - (hit.height/2.3);
+  hit.style.position = 'absolute';
+  hit.style.left = x + 'px';
+  hit.style.top = y + 'px';
+  reloadSrc(hit);
+  hit.style.display = 'block';
+  setTimeout(hideHit, 500);
+}
+
+function hideHit() {
+  var hit = document.getElementById("hit");
+  hit.style.display = "none"
+}
+function reloadSrc(element){
+  var src = element.src;
+  element.src = "";
+  element.src = src + Math.random(3);
+  // create new image obj
+  var image = new Image();
+  // replace the existing image once the new image has loaded
+    image.onload = function () {
+      element.src = image.src;
+    }
+    // set the source of the new image to trigger the load 
+    image.src = src + new Date().getTime();
+}
+</script>
 
 </body>
 </html>
