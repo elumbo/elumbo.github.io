@@ -8,9 +8,16 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  
   }
 
+.avatar-2{
+  cursor: pointer;
+} 
+.text {
+  color: white;
+  text-align: center;
+  text-shadow: -1px 0 rgb(255, 77, 176), 0 1px rgb(255, 77, 176), 1px 0 rgb(255, 77, 176), 0 -1px rgb(255, 77, 176);
+}
 
 .button_row {
   height:18vh;
@@ -61,6 +68,6 @@
   display:block;
 }
 
-.bluesky-point-2, .instagram-point-2, .twitter-point-2, .avatar-2{
+.bluesky-point-2, .instagram-point-2, .twitter-point-2, .avatar-2 , .avatar-3, .hit{
   display: none;
 }
