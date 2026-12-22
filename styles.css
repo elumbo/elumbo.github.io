@@ -1,3 +1,11 @@
+#cover {position: fixed;
+   height: 100%; 
+   width: 100%; 
+   top:0; 
+   left: 0; 
+   background: rgb(254, 212, 81);
+    z-index:9999;}
+
 .body{
   background-color: rgb(254, 212, 81);
   padding: 1rem;

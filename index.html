@@ -11,7 +11,8 @@
 
 <body class="body">
 
-  
+ <div id="cover"></div>
+ 
 
 <img id="hit" class="hit" src="assets/hit.png?random=1" alt="hitAnimation">
   <div class="avatar">
@@ -43,11 +44,20 @@
 
 
 <script>
-setTimeout(enterIdle, 2000);
+
 const avatar1 = document.getElementById("avatar-1");
-avatar1.src = "assets/mainavatar.png?random=1" + Math.random(3);
 const avatar3 = document.getElementById("avatar-3");
+
+var firstImage = new Image();
+ firstImage.onload = function () {
+    avatar1.src = firstImage.src;
+    setTimeout(enterIdle, 2500);
+    document.getElementById("cover").style.display="none";
+}
+
+firstImage.src = "assets/mainavatar.png?random=1" + Math.random(3);
 avatar3.src = "assets/mainavatar_3.png?random=1" + Math.random(3);
+
 
 function avatarReturns(){
   const avatar3 = document.getElementById("avatar-3");
@@ -55,6 +65,7 @@ function avatarReturns(){
   avatar3.style.display="none";
   avatar1.style.display="block";
   reloadSrc(avatar3);
+  
   setTimeout(enterIdle, 2000);
 }
 
