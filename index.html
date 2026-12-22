@@ -45,11 +45,10 @@
 <script>
 setTimeout(enterIdle, 2000);
 const avatar1 = document.getElementById("avatar-1");
-avatar1.src = "assets/mainavatar.png?random=1"
+avatar1.src = "assets/mainavatar.png?random=1" + Math.random(3);
 const avatar3 = document.getElementById("avatar-3");
-avatar3.src = "assets/mainavatar_3.png?random=1"
-reloadSrc(avatar1);
-reloadSrc(avatar3);
+avatar3.src = "assets/mainavatar_3.png?random=1" + Math.random(3);
+
 function avatarReturns(){
   const avatar3 = document.getElementById("avatar-3");
   const avatar1 = document.getElementById("avatar-1");
