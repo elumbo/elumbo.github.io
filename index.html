@@ -15,9 +15,9 @@
 
 <img id="hit" class="hit" src="assets/hit.png?random=1" alt="hitAnimation">
   <div class="avatar">
-    <img id="avatar-1" class="avatar avatar-1 image" src="assets/mainavatar.png?random=1" alt="avatar">
+    <img id="avatar-1" class="avatar avatar-1 image" src="" alt="avatar">
     <img id="avatar-2" class="avatar avatar-2 image" src="assets/mainavatar_2.png?random=1" alt="avatar" onclick="onAvatarClicked()">
-    <img id="avatar-3" class="avatar avatar-3 image" src="assets/mainavatar_3.png?random=1" alt="avatar">
+    <img id="avatar-3" class="avatar avatar-3 image" src="" alt="avatar">
   </div>
 
 <div class="buttons">
@@ -45,7 +45,9 @@
 <script>
 setTimeout(enterIdle, 2000);
 const avatar1 = document.getElementById("avatar-1");
+avatar1.src = "assets/mainavatar.png?random=1"
 const avatar3 = document.getElementById("avatar-3");
+avatar3.src = "assets/mainavatar_3.png?random=1"
 reloadSrc(avatar1);
 reloadSrc(avatar3);
 function avatarReturns(){
