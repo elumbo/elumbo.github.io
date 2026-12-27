@@ -19,7 +19,7 @@
   .bottom-text{
     margin-right: 5vw !important;
     margin-left: 5vw !important;
-    font-size: 4px !important;
+    font-size: 6px !important;
     }
 }
 
@@ -29,7 +29,7 @@
   margin-right: 34vw;
   margin-left: 34vw;
   font-family: fantasy;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 @keyframes animatedBackground {
