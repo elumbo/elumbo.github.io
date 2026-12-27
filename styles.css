@@ -76,7 +76,7 @@
 .image-button {
   object-fit: contain;
   height:70%;
-  border: 6px solid;
+  border: 0.7vh solid;
   border-color: white;
   cursor: pointer;
   }
