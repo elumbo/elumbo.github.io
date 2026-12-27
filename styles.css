@@ -23,16 +23,23 @@
     }
 }
 
+@font-face {
+    font-family: "Impact";
+    src: url("assets/impact.woff2");
+}
+
 .bottom-text{
   text-align:center;
   color: #ff4db0;
   margin-right: 34vw;
   margin-left: 34vw;
-  font-family: fantasy;
+  font-family: Impact;
   font-size: 11px;
   font-weight: 400;
-
+  src: url("C:/Users/Desktop/Website/fonts/Harlow_Solid_Italic.ttf");
 }
+
+
 
 @keyframes animatedBackground {
   from {
