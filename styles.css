@@ -10,9 +10,37 @@
 
 .body{
   background-color: rgb(254, 212, 81);
+  background-image: url("assets/background.png");
   padding: 1rem;
+  animation: animatedBackground 60s linear infinite;
 }
-   
+ 
+@media (max-width: 500px){
+  .bottom-text{
+    margin-right: 5vw !important;
+    margin-left: 5vw !important;
+    font-size: 4px !important;
+    }
+}
+
+.bottom-text{
+  text-align:center;
+  color: rgb(255, 77, 176);
+  margin-right: 34vw;
+  margin-left: 34vw;
+  font-family: fantasy;
+  font-size: 8px;
+}
+
+@keyframes animatedBackground {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
 .fade-in {
   opacity: 1;
   animation-iteration-count: 1;
@@ -50,11 +78,6 @@
 .avatar-2{
   cursor: pointer;
 } 
-.text {
-  color: white;
-  text-align: center;
-  text-shadow: -1px 0 rgb(255, 77, 176), 0 1px rgb(255, 77, 176), 1px 0 rgb(255, 77, 176), 0 -1px rgb(255, 77, 176);
-}
 
 .button_row {
   height:18vh;
