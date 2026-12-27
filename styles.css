@@ -1,22 +1,51 @@
-#cover {position: fixed;
-   height: 100%; 
-   width: 100%; 
-   top:0; 
-   left: 0; 
-   background: rgb(254, 212, 81);
-    z-index:9999;}
+#cover {
+  position: fixed;
+  height: 100%; 
+  width: 100%; 
+  top:0; 
+  left: 0; 
+  background: rgb(254, 212, 81);
+  z-index:9999;
+}
 
 .body{
   background-color: rgb(254, 212, 81);
   padding: 1rem;
 }
    
+.fade-in {
+  opacity: 1;
+  animation-iteration-count: 1;
+  animation-name: fadeOut;
+  animation-duration: 1s;
+  animation-fill-mode: forwards;  
+}
+
+@keyframes fadeOut {
+  0% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
 .avatar {
   height:35vh;
   display: flex;
   justify-content: center;
   align-items: center;
   }
+
+.image-loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 14%;
+  height: 14%;
+  transform: translate(-50%, -50%); 
+  z-index:99999;
+}
 
 .avatar-2{
   cursor: pointer;

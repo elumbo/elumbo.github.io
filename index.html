@@ -11,9 +11,11 @@
 
 <body class="body">
 
+<div id="loader">
+   <img id="loading-image" class="image image-loading" src="assets/loading.png" alt="avatar">
+</div>
  <div id="cover"></div>
  
-
 <img id="hit" class="hit" src="assets/hit.png?random=1" alt="hitAnimation">
   <div class="avatar">
     <img id="avatar-1" class="avatar avatar-1 image" src="" alt="avatar">
@@ -50,15 +52,34 @@ const avatar3 = document.getElementById("avatar-3");
 
 var firstImage = new Image();
  firstImage.onload = function () {
-    avatar1.src = firstImage.src;
-    setTimeout(enterIdle, 2500);
-    document.getElementById("cover").style.display="none";
+    setTimeout(exitLoadingScreen, 1000);
 }
 
 firstImage.src = "assets/mainavatar.png?random=1" + Math.random(3);
 avatar3.src = "assets/mainavatar_3.png?random=1" + Math.random(3);
 
+function exitLoadingScreen(){
+  fadeAndHideElement(document.getElementById("cover"));
+  fadeAndHideElement(document.getElementById("loading-image"));
+  avatar1.src = firstImage.src;
+  setTimeout(enterIdle, 2500);
+}
 
+function fadeAndHideElement(element){
+  element.classList.add("fade-in");
+  fadeClass = document.querySelector('.fade-in');
+  FadeStyle = getComputedStyle(fadeClass);
+
+  secondsString = FadeStyle.animationDuration;
+  seconds = secondsString.substring(0, secondsString.length - 1);
+  miliseconds = seconds * 1000;
+  setTimeout(function(){hideElement(element)}, miliseconds);
+  
+}
+
+function hideElement(element){
+  element.style.display = "none"; 
+}
 function avatarReturns(){
   const avatar3 = document.getElementById("avatar-3");
   const avatar1 = document.getElementById("avatar-1");
