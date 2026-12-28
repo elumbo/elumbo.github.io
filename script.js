@@ -2,7 +2,7 @@
 
 const avatar1 = document.getElementById("avatar-1");
 const avatar3 = document.getElementById("avatar-3");
-
+const hit = document.getElementById("hit");
 var firstImage = new Image();
  firstImage.onload = function () {
     setTimeout(exitLoadingScreen, 1000);
@@ -10,7 +10,7 @@ var firstImage = new Image();
 
 firstImage.src = "assets/mainavatar.png?random=1" + Math.random(3);
 avatar3.src = "assets/mainavatar_3.png?random=1" + Math.random(3);
-
+reloadSrc(hit);
 function exitLoadingScreen(){
   fadeAndHideElement(document.getElementById("cover"));
   fadeAndHideElement(document.getElementById("loading-image"));
