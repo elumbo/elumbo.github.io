@@ -81,15 +81,19 @@ function playHitAnimation(){
   hit.style.position = 'absolute';
   hit.style.left = x + 'px';
   hit.style.top = y + 'px';
-  reloadSrc(hit);
+  reloadSrcAndDoubleCallback(hit, showHit, hideHit, 500);
+}
+
+function showHit() {
+  var hit = document.getElementById("hit");
   hit.style.display = 'block';
-  setTimeout(hideHit, 500);
 }
 
 function hideHit() {
   var hit = document.getElementById("hit");
-  hit.style.display = "none"
+  hit.style.display = "none";
 }
+
 function reloadSrc(element){
   var src = element.src;
   element.src = "";
@@ -97,6 +101,20 @@ function reloadSrc(element){
   var image = new Image();
     image.onload = function () {
       element.src = image.src;
+    }
+    // set the source of the new image to trigger the load 
+    image.src = src + new Date().getTime();
+}
+
+function reloadSrcAndDoubleCallback(element, callbackAfterLoad, callbackAfterLoadWithWait, secondsBeforeCall){
+  var src = element.src;
+  element.src = "";
+  element.src = src + Math.random(3);
+  var image = new Image();
+    image.onload = function () {
+      element.src = image.src;
+      callbackAfterLoad();
+      setTimeout(callbackAfterLoadWithWait, secondsBeforeCall);
     }
     // set the source of the new image to trigger the load 
     image.src = src + new Date().getTime();
