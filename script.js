@@ -1,5 +1,5 @@
 
-
+var timesKnockedDown = 0;
 const avatar1 = document.getElementById("avatar-1");
 const avatar3 = document.getElementById("avatar-3");
 const hit = document.getElementById("hit");
@@ -11,6 +11,7 @@ var firstImage = new Image();
 firstImage.src = "assets/mainavatar.png?random=1" + Math.random(3);
 avatar3.src = "assets/mainavatar_3.png?random=1" + Math.random(3);
 reloadSrc(hit);
+
 function exitLoadingScreen(){
   fadeAndHideElement(document.getElementById("cover"));
   fadeAndHideElement(document.getElementById("loading-image"));
@@ -56,12 +57,18 @@ function onAvatarClicked(){
   const avatar1 = document.getElementById("avatar-1");
   const avatar2 = document.getElementById("avatar-2");
   const avatar3 = document.getElementById("avatar-3");
+  const avatarStun = document.getElementById("avatar-stun");
   
-  avatar1.style.display="none";
   avatar2.style.display="none";
-  avatar3.style.display="block";
+  if(timesKnockedDown > 4)
+     avatarStun.style.display="block";
+  else
+  {
+    avatar3.style.display="block";
+    reloadSrcAndCallback(avatar1, avatarReturns, 2000)
+  }
 
-  reloadSrcAndCallback(avatar1, avatarReturns, 2000)
+
 }
 
 function reloadSrcAndCallback(element, callback, msCallback){
@@ -75,6 +82,7 @@ function reloadSrcAndCallback(element, callback, msCallback){
 
 }
 function playHitAnimation(){
+  timesKnockedDown = timesKnockedDown + 1;
   var hit = document.getElementById("hit");
   var x = event.clientX - (hit.width/2.3);
   var y = event.clientY - (hit.height/2.3);

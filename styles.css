@@ -15,7 +15,7 @@
   animation: animatedBackground 60s linear infinite;
 }
  
-@media (max-width: 500px){
+@media (max-width: 700px){
   .bottom-text{
     margin-right: 5vw !important;
     margin-left: 5vw !important;
@@ -136,6 +136,6 @@
   display:block;
 }
 
-.bluesky-point-2, .instagram-point-2, .twitter-point-2, .avatar-2 , .avatar-3, .hit{
+.bluesky-point-2, .instagram-point-2, .twitter-point-2, .avatar-2 , .avatar-3, .hit, .avatar-stun{
   display: none;
 }
